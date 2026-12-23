@@ -1,0 +1,32 @@
+name: Verify
+on:
+  push:
+    paths: ['data/**', '*.py', '.github/workflows/verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.list.outputs.files }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "files=$(ls data | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        file: ${{ fromJSON(needs.list.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python fiducial.py "data/${{ matrix.file }}" > /dev/null
+      - run: python verify.py --jobs "$(nproc)" "data/${{ matrix.file }}"

@@ -1,0 +1,1 @@
+# Exact Weyl–Heisenberg SICs
