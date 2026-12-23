@@ -19,7 +19,7 @@ Weyl–Heisenberg group have squared overlap exactly `1/(d+1)`.
 | 88 | 88a | 1/89 | degree 8, contains √7565 | 2, 3, 4, 4, 5, 8 |
 | 90 | 90a | 1/91 | degree 8, contains √7917 | 2, 2, 3, 3, 3, 3, 8 |
 | 92 | 92a | 1/93 | degree 12, contains √8277 | 2, 2, 2, 3, 11, 16 |
-| 94 | 94a | 1/95 | degree 8, contains √8645 | 3, 23, 32 |
+| 94 | 94a | 1/95 | degree 16, contains √8645 | 3, 23, 32 |
 | 96 | 96a | 1/97 | degree 16, contains √9021 | 2, 2, 3, 16, 16 |
 | 100 | 100a | 1/101 | degree 8, contains √9797 | 2, 2, 2, 3, 5, 5, 8 |
 
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 python verify.py --jobs 4 data/sic90.json.gz
 ```
 
-This takes from half a minute to several hours, depending on the dimension; 87 and 90 are the quickest.
+This takes between half a minute and an hour, depending on the dimension; 87 and 90 are the quickest.
 The [Verify workflow](.github/workflows/verify.yml) runs the check for every file on GitHub.
 
 The proof uses one principle: an algebraic integer whose conjugates all have absolute value less than 1
