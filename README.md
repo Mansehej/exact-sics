@@ -24,8 +24,9 @@ Weyl–Heisenberg group have squared overlap exactly `1/(d+1)`.
 | 100 | 100a | 1/101 | degree 8, contains √9797 | 2, 2, 2, 3, 5, 5, 8 |
 
 The overlaps are rational functions, with coefficients in `H`, of the roots of a few polynomials over
-`H`. The Galois group moves these roots in cycles of the lengths in the last column. Where several of
-Scott's orbits are listed, all of them were used to find the numbers, and the file selects one solution.
+`H`. The roots of each polynomial form a cycle, on which the Galois group over `H` acts by shifts. The last
+column gives the lengths of these cycles. Where several of Scott's orbits are listed, all of them were used
+to find the numbers, and the file selects one solution.
 
 ## Checking the proof
 
@@ -40,8 +41,8 @@ This takes between half a minute and an hour, depending on the dimension; 87 and
 The [Verify workflow](.github/workflows/verify.yml) runs the check for every file on GitHub.
 
 The proof uses one principle: an algebraic integer whose conjugates all have absolute value less than 1
-is zero. The program multiplies each identity that has to be proved by a common denominator and bounds
-all its conjugates with interval arithmetic. [METHOD.md](METHOD.md) gives the full argument, together
+is zero. For each identity that has to be proved, the program multiplies the difference of the two sides by
+a common denominator and bounds all conjugates of the result with interval arithmetic. [METHOD.md](METHOD.md) gives the full argument, together
 with the file format. It relies on no conjecture and on no numerical solution. The only dependency is
 [python-flint](https://github.com/flintlib/python-flint).
 
@@ -62,14 +63,20 @@ from the printed vector.
   S. Flammia and S. Waldron, [arXiv:1703.05981](https://arxiv.org/abs/1703.05981). The structure of the
   number fields is described by M. Appleby, S. Flammia and G. Kopp,
   [arXiv:2501.03970](https://arxiv.org/abs/2501.03970), and in the work cited there.
-- **Other dimensions.** M. Grassl has reported exact solutions in many dimensions, including 61–65, 67,
-  73, 74, 76, 78–80, 84, 86, 91, 93, 95 and 97–99. B. Varadarajan,
-  [arXiv:2612.04533](https://arxiv.org/abs/2612.04533), gives 59, 71, 83 and 89. A working paper in the
+- **Other dimensions.** M. Grassl has reported exact solutions in many dimensions
+  ([slides](https://ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Grassl.pdf), 2025),
+  including 61–63, 65, 67, 73, 74, 76, 78–80, 84, 86, 91, 93, 95 and 97–99. The
+  [group of H. Yamasaki](https://github.com/Hayata-Yamasaki-Group/sic-povm) gives exact solutions in
+  dimensions 64, 128 and 256. B. Varadarajan, [arXiv:2612.04533](https://arxiv.org/abs/2612.04533), gives
+  59, 71, 83 and 89. A working paper in the
   [Wolfram QuantumFramework repository](https://github.com/WolframResearch/QuantumFramework) treats 58,
   60, 66, 68, 69, 70, 72 and 75, among others.
+- **Existence.** D. Radchenko and M. Wheeler have announced a proof that SICs exist in every dimension
+  ([manuscript](https://www.danrad.net/papers/stark-reciprocity.pdf)). The files here give explicit
+  solutions and do not use that result.
 
-We know of no earlier exact solution in the eleven dimensions above. If you do, please open an issue and
-it will be cited here.
+We know of no earlier explicit exact solution in the eleven dimensions above. If you do, please open an
+issue and it will be cited here.
 
 ## Use of AI tools
 

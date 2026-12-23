@@ -17,6 +17,7 @@ import itertools
 import json
 import math
 import multiprocessing
+import re
 import sys
 import time
 
@@ -157,11 +158,21 @@ def embed(entry, values):
 # ------------------------------------------------------------ labels, section 2
 
 def check_format(data):
-    """Check the integers that describe labels, which the proof takes for granted."""
+    """Check the form of the data that the proof takes for granted."""
     def integers(items, length=None):
         return (type(items) is list and all(type(x) is int for x in items)
                 and length in (None, len(items)))
 
+    def big(items, length=None):
+        """Integers that may also be written as decimal strings."""
+        return (type(items) is list and length in (None, len(items)) and all(
+            type(x) is int or type(x) is str and re.fullmatch('-?[0-9]+', x) for x in items))
+
+    base = data['base']
+    need(big(base['polynomial']), 'base polynomial')
+    need(type(base['basis']) is list and all(
+        type(row) is list and all(big(c, 2) and int(c[1]) != 0 for c in row) for row in base['basis']), 'basis')
+    need(big(base['root'], 2) and all(big(axis['root'], 2) for axis in data['axes']), 'root')
     need(type(data['dimension']) is int and data['dimension'] > 3, 'dimension')
     need(integers(data['symmetry'], 4), 'symmetry')
     for axis in data['axes']:
@@ -453,10 +464,15 @@ def at_embedding(place):
     return {'place': place, 'h': h, 'denominator': exponent}
 
 
+def unique_keys(pairs):
+    need(len(dict(pairs)) == len(pairs), 'repeated key')
+    return dict(pairs)
+
+
 def verify(path, jobs=1):
     started = time.time()
     with (gzip.open if path.endswith('.gz') else open)(path, 'rt') as f:
-        data = json.load(f)
+        data = json.load(f, object_pairs_hook=unique_keys)
     check_format(data)
     ctx.prec = 600
     base = Base(data['base'])
@@ -480,7 +496,7 @@ def verify(path, jobs=1):
     for place, report in enumerate(reports):
         need(report['place'] == place and 'failure' not in report,
              f"embedding {place + 1}: {report.get('failure')}")
-    print(f'dimension {d}: exact SIC proved, {d*d} vectors, squared overlap 1/{d+1}, '
+    print(f'{path}: dimension {d}: exact SIC proved, {d*d} vectors, squared overlap 1/{d+1}, '
           f'{time.time() - started:.0f} s', flush=True)
 
 

@@ -96,9 +96,11 @@ By Lemma 1 the data give an exact SIC. The proof uses no conjecture, no existenc
 
 ## 5. Where the numbers come from
 
-The starting points were numerical fiducials of Scott ([arXiv:1703.03993](https://arxiv.org/abs/1703.03993)), refined to thousands of digits by Newton's method. It was expected from the work of Appleby, Flammia, McConnell, Yard, Kopp and others that the weights lie in an abelian extension of a small field $H$ and that the Galois group acts on them by matrices $g_i$. Sums of weights over suitable orbits give the periods $r_{i,j}$; the coefficients of $P_i$, $S_i$ and $T$ are then recognized as elements of $H$ from their numerical values. This follows the approach of Appleby, Chien, Flammia and Waldron ([arXiv:1703.05981](https://arxiv.org/abs/1703.05981)). A mistake at this stage would do no harm, because the proof in Section 4 uses only the integers in the file.
+The starting points were numerical fiducials of Scott ([arXiv:1703.03993](https://arxiv.org/abs/1703.03993)), refined to thousands of digits by Newton's method. It was expected from the work of Appleby, Flammia, McConnell, Yard, Kopp and others that the weights lie in an abelian extension of a small field $H$ and that the Galois group acts on them by matrices $g_i$. Sums of weights, or of their powers, over suitable orbits give the periods $r_{i,j}$; the coefficients of $P_i$, $S_i$ and $T$ are then recognized as elements of $H$ from their numerical values. This follows the approach of Appleby, Chien, Flammia and Waldron ([arXiv:1703.05981](https://arxiv.org/abs/1703.05981)). A mistake at this stage would do no harm, because the proof in Section 4 uses only the integers in the file.
 
 ## 6. File format
+
+The entries of `base` and `root` are integers that may be written as decimal strings. All other numbers are plain JSON integers.
 
 | Key | Content |
 |---|---|
