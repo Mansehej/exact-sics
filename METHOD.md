@@ -38,11 +38,11 @@ and `root` selects $r_{i,0}$.
 
 **Labels.** Each axis also has a matrix $g_i\in GL_2(\mathbb Z/m)$, and there is a matrix $F$ (`symmetry`) of determinant 1, with $F^3=1$ in the files here. All of them commute. For $j=(j_1,j_2,\dots)$ write $g^j=\prod_ig_i^{j_i}$. The matrix $g_i^{n_i}$ is $F^k$ or $(1+d)F^k$ for some $k$; the scalar $1+d$ with $d$ even does not change any $D_v$.
 
-**Weights.** Each entry of `orbits` has a label $b$, a set $A$ of axes and a polynomial $T$ over $\Lambda$ in the variables $x_i$, $i\in A$, of degree less than $n_i$ in $x_i$. It defines
+**Weights.** Each entry of `orbits` has a label $b$, a set $A$ of axes, all different, and a polynomial $T$ over $\Lambda$ in the variables $x_i$, $i\in A$, of degree less than $n_i$ in $x_i$. It defines
 
 $$W_{F^kg^jb}=\frac{T(r_{i,j_i}:i\in A)}{\prod_{i\in A}P_i'(r_{i,j_i})}\qquad\text{for all }k\text{ and }j. \tag{1}$$
 
-If $i\notin A$ then $D_{g_ib}=D_{F^kb}$ for some $k$. The labels that arise from all orbits cover each nonzero class modulo $d$; if a label arises more than once, the values have to agree. Any function on the roots can be written as in (1), by Lagrange interpolation, and $T$ then has integral coefficients if the values are algebraic integers.
+If $i\notin A$ then $D_{g_ib}=D_{F^kb}$ for some $k$. The labels that arise from all orbits cover each nonzero class modulo $d$; if a label arises more than once, the values have to agree. Weights on which the Galois group acts by the matrices $g_i$ can be written as in (1) by Lagrange interpolation. If they are algebraic integers, then so are the coefficients of $T$.
 
 **Root of unity.** `cyclotomic` is a table of the same kind. Its value $y_j$ is $2\operatorname{Re}\tau^{\det g^j}$.
 
@@ -58,9 +58,9 @@ Let $L$ be the field generated over $H$ by all roots $r_{i,j}$, that is, by the 
 
 - $\Delta\,(W-W')$, for two values that (1) gives to the same label,
 - $\Delta\,(W_vW_{-v}-(d+1))$, and
-- $\Delta R_v$, where $M^2-d(d+1)M=\sum_vR_vD_v^\dagger$, so $R_v=\sum_{u+u'=v}\pm W_uW_{u'}\tau^{\pm\langle u,u'\rangle}-d(d+1)W_v$
+- $\Delta R_v$, where $M^2-d(d+1)M=\sum_vR_vD_v^\dagger$, so $R_v=\sum_uW_uW_{u'}\tau^{\langle u,u'\rangle}-d(d+1)W_v$ with $u'=v-u$
 
-are algebraic integers, in $L$ or in $L(\tau)$. We want to show that they vanish. By Lemma 2 it is enough to bound all of their conjugates.
+are algebraic integers, in $L$ or in $L(\tau)$. In the last sum $u$ runs over representatives modulo $d$. A term does not change when $u$ is replaced by $u+dw$, so the choice of the representatives does not matter. We want to show that they vanish. By Lemma 2 it is enough to bound all of their conjugates.
 
 ## 4. All conjugates at once
 
@@ -84,9 +84,9 @@ An axis that does not occur in the table of $y$ must have $\det g_i=\pm1$. Exten
 
 **(e) Projector.** Let $M^\sigma$ be the matrix that is obtained from $M$ by replacing $W_v$ with $W_v^\sigma$ and the root of unity $\tau$ with $\tau^h$. The program checks that each entry of $(M^\sigma)^2-d(d+1)M^\sigma$ has absolute value less than $1/|\Delta^\sigma|$. The coefficient $R^\sigma_v$ of $(D_v^\sigma)^\dagger$ in this matrix is $\frac1d$ times its trace against $D_v^\sigma$, which is a sum of $d$ entries times roots of unity. So $|\Delta^\sigma R^\sigma_v|<1$ for all $v$.
 
-Now apply $\rho$ to $R_v$. By (2) and (d), up to the signs that come from reducing labels modulo $d$ and that are the same on both sides,
+Now apply $\rho$ to $R_v$. By (2) and (d),
 
-$$\rho(R_v)=\sum_{u+u'=v}W^\sigma_{g^su}W^\sigma_{g^su'}\,\tau^{\pm h\det(g^s)\langle u,u'\rangle}-d(d+1)W^\sigma_{g^sv}.$$
+$$\rho(R_v)=\sum_uW^\sigma_{g^su}W^\sigma_{g^su'}\,\tau^{\pm h\det(g^s)\langle u,u'\rangle}-d(d+1)W^\sigma_{g^sv}.$$
 
 Since $\det(g^s)\langle u,u'\rangle=\langle g^su,g^su'\rangle$, this is $R^\sigma_{g^sv}$ if the sign is $+$. If the sign is $-$, interchanging $u$ and $u'$ gives the same result. So all conjugates of $\Delta R_v$ are less than 1, and $R_v=0$. This is condition 3 of Lemma 1.
 
