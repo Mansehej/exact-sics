@@ -1,0 +1,16 @@
+{
+  "title": "Exact Weyl–Heisenberg SICs in eleven dimensions between 77 and 100",
+  "upload_type": "dataset",
+  "description": "<p>Exact Weyl–Heisenberg SICs (maximal sets of equiangular lines in complex space, also called SIC-POVMs) in dimensions 77, 81, 82, 85, 87, 88, 90, 92, 94, 96 and 100. Each solution is a file of integers that describes a number field and the overlaps of a fiducial vector.</p><p>The archive also contains a program that proves with exact and interval arithmetic that each file defines a SIC, a written proof that the program's checks are sufficient, and a program that prints the fiducial vectors to any number of digits. The solutions were derived from the numerical fiducials of A. J. Scott (arXiv:1703.03993).</p>",
+  "creators": [{"name": "Singh, Mansehej", "affiliation": "Independent Researcher"}],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": ["SIC-POVM", "equiangular lines", "Weyl–Heisenberg group", "Zauner's conjecture", "exact solutions", "interval arithmetic"],
+  "related_identifiers": [
+    {"identifier": "arXiv:1703.03993", "relation": "isDerivedFrom", "scheme": "arxiv"},
+    {"identifier": "arXiv:1703.05981", "relation": "references", "scheme": "arxiv"},
+    {"identifier": "arXiv:2501.03970", "relation": "references", "scheme": "arxiv"}
+  ],
+  "notes": "The data and the text are licensed under CC BY 4.0. The programs are licensed under the MIT License."
+}

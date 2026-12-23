@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them using these metadata."
+title: "Exact Weyl–Heisenberg SICs in eleven dimensions between 77 and 100"
+type: dataset
+authors:
+  - family-names: Singh
+    given-names: Mansehej
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: 2026-12-23
+repository-code: https://github.com/Mansehej/exact-sics
+license:
+  - CC-BY-4.0
+  - MIT
