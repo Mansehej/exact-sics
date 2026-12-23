@@ -8,6 +8,14 @@ authors:
     affiliation: Independent Researcher
 version: 1.0.0
 date-released: 2026-12-23
+doi: 10.5281/zenodo.25577956
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25577956
+    description: Concept DOI for all archived versions
+  - type: doi
+    value: 10.5281/zenodo.25577957
+    description: Version 1.0.0
 repository-code: https://github.com/Mansehej/exact-sics
 license:
   - CC-BY-4.0

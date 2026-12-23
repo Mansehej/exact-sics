@@ -1,5 +1,9 @@
 # Exact Weyl–Heisenberg SICs in eleven dimensions between 77 and 100
 
+Archived on Zenodo: [doi:10.5281/zenodo.25577956](https://doi.org/10.5281/zenodo.25577956). This DOI
+always leads to the latest version; version 1.0.0 is
+[doi:10.5281/zenodo.25577957](https://doi.org/10.5281/zenodo.25577957).
+
 A SIC in dimension `d` is a set of `d²` equiangular lines in `ℂ^d`, the largest number possible. This
 repository contains exact Weyl–Heisenberg SICs in dimensions
 
