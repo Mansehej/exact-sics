@@ -11,6 +11,7 @@ by a denominator that makes it an algebraic integer, and shown to be below
 2^-20.  Section numbers refer to METHOD.md.
 """
 import argparse
+import concurrent.futures
 import gzip
 import itertools
 import json
@@ -107,6 +108,7 @@ class Base:
              'base polynomial is not monic and irreducible')
         need(len(data['basis']) == n, 'wrong number of basis elements')
         self.basis = [fmpq_poly([fmpq(int(a), int(b)) for a, b in row]) for row in data['basis']]
+        need(all(b.degree() < n for b in self.basis), 'basis element is not reduced modulo f')
         power = fmpq_mat(n, n, [b[i] for i in range(n) for b in self.basis])
         need(power.det() != 0, 'basis is linearly dependent')
         inverse = power.inv()
@@ -116,6 +118,7 @@ class Base:
             coordinates = inverse * fmpq_mat(n, 1, [c[i] for i in range(n)])
             need(all(x.q == 1 for x in coordinates.entries()), 'lattice is not a ring')
         self.center = acb(arb((int(data['root'][0]), -64)), arb((int(data['root'][1]), -64)))
+        self.fixed = self.places()
 
     def places(self):
         """All complex roots of f; the reference root comes first."""
@@ -132,7 +135,12 @@ class Base:
         return isolate(acb_poly([acb(arb(self.f[i])) for i in range(self.n + 1)]))
 
     def embedding(self, k):
-        t = self.places()[k]
+        # The roots may come in another order at another precision.  The balls in
+        # self.fixed are disjoint and contain one root each, so they number the roots.
+        hits = [z for z in self.f_complex_roots() if z.overlaps(self.fixed[k])]
+        if len(hits) != 1:
+            raise MorePrecision('embedding is ambiguous')
+        t = hits[0]
         values = []
         for b in self.basis:
             v = acb(0)
@@ -147,6 +155,24 @@ def embed(entry, values):
 
 
 # ------------------------------------------------------------ labels, section 2
+
+def check_format(data):
+    """Check the integers that describe labels, which the proof takes for granted."""
+    def integers(items, length=None):
+        return (type(items) is list and all(type(x) is int for x in items)
+                and length in (None, len(items)))
+
+    need(type(data['dimension']) is int and data['dimension'] > 3, 'dimension')
+    need(integers(data['symmetry'], 4), 'symmetry')
+    for axis in data['axes']:
+        need(type(axis['n']) is int and axis['n'] > 0 and integers(axis['matrix'], 4), 'axis')
+    for orbit in data['orbits']:
+        need(integers(orbit['base'], 2), 'orbit label')
+    for table in data['orbits'] + [data['cyclotomic']]:
+        axes = table['axes']
+        need(integers(axes) and axes == sorted(set(axes) & set(range(len(data['axes'])))),
+             'the axes of a table must be different and in increasing order')
+
 
 class Labels:
     """Signed displacement labels and the matrices acting on them."""
@@ -431,6 +457,7 @@ def verify(path, jobs=1):
     started = time.time()
     with (gzip.open if path.endswith('.gz') else open)(path, 'rt') as f:
         data = json.load(f)
+    check_format(data)
     ctx.prec = 600
     base = Base(data['base'])
     lab = Labels(data)
@@ -443,8 +470,9 @@ def verify(path, jobs=1):
     d = lab.d
     task = (data, lab, base, table)
     if jobs > 1:
-        with multiprocessing.get_context('fork').Pool(jobs, start_worker, (task,)) as pool:
-            reports = list(pool.imap(at_embedding, range(base.n), chunksize=1))
+        with concurrent.futures.ProcessPoolExecutor(
+                jobs, multiprocessing.get_context('fork'), start_worker, (task,)) as pool:
+            reports = list(pool.map(at_embedding, range(base.n)))
     else:
         start_worker(task)
         reports = [at_embedding(place) for place in range(base.n)]
@@ -476,7 +504,7 @@ if __name__ == '__main__':
     for name in arguments.files:
         try:
             verify(name, arguments.jobs)
-        except Failure as exc:
-            print(f'{name}: FAILED: {exc}')
+        except Exception as exc:
+            print(f'{name}: FAILED: {type(exc).__name__}: {exc}')
             status = 1
     sys.exit(status)

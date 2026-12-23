@@ -54,7 +54,7 @@ In the reference embedding these data are the exact numbers $W_v$, hence an exac
 
 *Proof.* The product of its conjugates is an integer of absolute value less than 1. ∎
 
-Let $L$ be the field generated over $H$ by all roots $r_{i,j}$, that is, by the $r_{i,0}$. Let $V$ be the product over $i$ of the Vandermonde products $\prod_{j<k}(r_{i,j}-r_{i,k})$, and let $\Delta=\pm V^2=\prod_i\prod_jP_i'(r_{i,j})$. Each $P_i'(r_{i,j})$ is, up to sign, the product of the differences that involve $r_{i,j}$, so it divides the $i$-th Vandermonde product in the ring of algebraic integers. By (1), $VW_v$ is an algebraic integer for each $v$. Therefore
+Let $L$ be the field generated over $H$ by all roots $r_{i,j}$, that is, by the $r_{i,0}$. Let $V$ be the product over $i$ of the Vandermonde products $\prod_{j<k}(r_{i,j}-r_{i,k})$, and let $\Delta=\pm V^2=\prod_i\prod_jP_i'(r_{i,j})$. Each $P_i'(r_{i,j})$ is, up to sign, the product of the differences that involve $r_{i,j}$, so it divides the $i$-th Vandermonde product in the ring of algebraic integers. The axes in $A$ are different, so by (1) $VW_v$ is an algebraic integer for each $v$. Therefore
 
 - $\Delta\,(W-W')$, for two values that (1) gives to the same label,
 - $\Delta\,(W_vW_{-v}-(d+1))$, and
@@ -104,9 +104,9 @@ The starting points were numerical fiducials of Scott ([arXiv:1703.03993](https:
 |---|---|
 | `dimension` | $d$ |
 | `base.polynomial` | coefficients of $f$, constant term first |
-| `base.basis` | basis elements, each a list of `[numerator, denominator]` for $1,t,t^2,\dots$ |
+| `base.basis` | basis elements, each a list of at most $\deg f$ pairs `[numerator, denominator]`, for $1,t,t^2,\dots$ |
 | `base.root`, `axes[i].root` | integers $[x,y]$: the root is the only one within $2^{-58}$ of $(x+iy)/2^{64}$ |
 | `symmetry`, `axes[i].matrix` | $[a,b,c,e]$ for the matrix $\begin{pmatrix}a&b\\c&e\end{pmatrix}$, acting on column vectors |
 | `axes[i].n`, `.P`, `.S` | $n_i$ and the coefficients of $P_i$ and $S_i$, constant term first |
-| `orbits[k].base`, `.axes`, `.table` | $b$, $A$ and the coefficients of $T$, the exponent of the last axis running fastest |
+| `orbits[k].base`, `.axes`, `.table` | $b$, $A$ as an increasing list, counting axes from 0, and the coefficients of $T$, the exponent of the last axis running fastest |
 | `cyclotomic.axes`, `.table` | the same for $y$ |
