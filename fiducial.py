@@ -15,40 +15,48 @@ import sys
 
 from flint import acb, acb_mat, arb, ctx
 
-from verify import Base, Labels, evaluate, label_table, log2_upper, ordered_roots
+from verify import Base, Labels, MorePrecision, evaluate, label_table, log2_upper, ordered_roots
 
 
 def fiducial(data, digits):
     lab = Labels(data)
-    d = lab.d
     table = label_table(lab, data['orbits'])
     bits = 1000
     while True:
         ctx.prec = bits
-        base = Base(data['base'])
-        _, values = base.embedding(0)
-        pairs = [ordered_roots(axis, values, axis['root']) for axis in data['axes']]
-        roots, slopes = [p[0] for p in pairs], [p[1] for p in pairs]
-        weights = [evaluate(o['table'], o['axes'], lab.sizes, roots, slopes, values) for o in data['orbits']]
-        # Column 0 of M: M[j][0] = sum_b W_(a,b) tau^(-ab-2bk), a = -j, k = j mod d.
-        tau = [acb(0, arb.pi() * ((d + 1) * k % (2 * d)) / d).exp() for k in range(2 * d)]
-        column = []
-        for j in range(d):
-            a, total = -j % d, acb(0)
-            for b in range(d):
-                if (a, b) == (0, 0):
-                    w = acb(d + 1)
-                else:
-                    o, i, sign = table[a, b][0]
-                    w = sign * weights[o][i]
-                total += w * tau[-(a * b + 2 * b * j) % (2 * d)]
-            column.append(total)
-        if column[0].real > 0:
-            norm = (d * (d + 1) * column[0].real).sqrt()
-            psi = [c / norm for c in column]
+        try:
+            psi = first_column(data, lab, table)
             if all(log2_upper(x.rad()) < -3.33 * digits - 10 for z in psi for x in (z.real, z.imag)):
                 return psi
+        except MorePrecision:
+            pass
         bits *= 2
+
+
+def first_column(data, lab, table):
+    d = lab.d
+    base = Base(data['base'])
+    _, values = base.embedding(0)
+    pairs = [ordered_roots(axis, values, axis['root']) for axis in data['axes']]
+    roots, slopes = [p[0] for p in pairs], [p[1] for p in pairs]
+    weights = [evaluate(o['table'], o['axes'], lab.sizes, roots, slopes, values) for o in data['orbits']]
+    # M[j][0] = sum over b of W_(a,b) tau^(-ab-2bj) with a = -j.
+    tau = [acb(0, arb.pi() * ((d + 1) * k % (2 * d)) / d).exp() for k in range(2 * d)]
+    column = []
+    for j in range(d):
+        a, total = -j % d, acb(0)
+        for b in range(d):
+            if (a, b) == (0, 0):
+                w = acb(d + 1)
+            else:
+                o, i, sign = table[a, b][0]
+                w = sign * weights[o][i]
+            total += w * tau[-(a * b + 2 * b * j) % (2 * d)]
+        column.append(total)
+    if not column[0].real > 0:
+        raise MorePrecision('first entry')
+    norm = (d * (d + 1) * column[0].real).sqrt()
+    return [c / norm for c in column]
 
 
 def displaced(psi, a, b):

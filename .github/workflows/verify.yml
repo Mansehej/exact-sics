@@ -28,5 +28,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python fiducial.py "data/${{ matrix.file }}" > /dev/null
       - run: python verify.py --jobs "$(nproc)" "data/${{ matrix.file }}"
+      - run: python fiducial.py "data/${{ matrix.file }}" > /dev/null
