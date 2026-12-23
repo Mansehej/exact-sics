@@ -75,7 +75,7 @@ from the printed vector.
   59, 71, 83 and 89. A working paper in the
   [Wolfram QuantumFramework repository](https://github.com/WolframResearch/QuantumFramework) treats 58,
   60, 66, 68, 69, 70, 72 and 75, among others.
-- **Existence.** D. Radchenko and M. Wheeler have announced a proof that SICs exist in every dimension
+- **Existence.** D. Radchenko and C. Wheeler have announced a proof that SICs exist in every dimension
   ([manuscript](https://www.danrad.net/papers/stark-reciprocity.pdf)). The files here give explicit
   solutions and do not use that result.
 
