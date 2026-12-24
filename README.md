@@ -13,6 +13,9 @@ and a program that proves that they are SICs. Each solution is a file of integer
 number field and, in it, the overlaps of a unit vector `ψ`. The `d²` images of `ψ` under the
 Weyl–Heisenberg group have squared overlap exactly `1/(d+1)`.
 
+The paper [*Exact Weyl–Heisenberg SICs in eleven dimensions between 77 and 100*](paper/exact-sics.pdf)
+([LaTeX source](paper/exact-sics.tex)) describes the solutions and proves that they are exact.
+
 | d | derived from Scott's | squared overlap | field H | cycle lengths |
 |---:|---|---|---|---|
 | 77 | 77a | 1/78 | degree 16, contains √1443 | 2, 2, 3, 3, 5, 8 |
@@ -91,4 +94,4 @@ takes full responsibility for the content.
 ## License
 
 The data and the text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the
-programs under the [MIT License](LICENSE).
+programs under the [MIT License](LICENSE). These licenses do not cover the paper in `paper/`.
